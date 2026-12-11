@@ -37,7 +37,7 @@ helm upgrade --install openfaas openfaas/openfaas -n openfaas \
   --set functionNamespace=openfaas-fn --set generateBasicAuth=true \
   --set serviceType=NodePort --set functions.imagePullPolicy=IfNotPresent --wait
 
-# 3. Secrets : génère .env (non versionné), Vault, hash des clés revendeurs,
+# 3. Secrets : génère .env (ou réutilise celui du dépôt), Vault, hash des clés revendeurs,
 #    secret Kubernetes, front/.env.local. Idempotent.
 ./scripts/setup.sh
 
@@ -137,6 +137,6 @@ Base : `http://127.0.0.1:54321/functions/v1/reseller-api`, en-tête `x-api-key: 
 ## Secrets
 
 Aucun secret dans le front ni dans le dépôt.
-- `.env` et `front/.env.local` sont générés par `scripts/setup.sh` et ignorés par git (modèle : `.env.example`).
+- `front/.env.local` est généré par `scripts/setup.sh` et ignoré par git. `.env` est aussi généré par ce script ; **exception convenue avec l'enseignant**, il est versionné pour faciliter la correction. Il ne contient que des valeurs de l'environnement local (clés par défaut du Supabase local, clés revendeurs et secrets générés au hasard), à régénérer avant toute mise en production.
 - En base, seul le hash des clés revendeurs est stocké. L'URL et le secret du webhook sont dans Supabase Vault. La fonction OpenFaaS lit ses secrets dans le secret Kubernetes `ticket-secrets`.
 - Le front n'embarque que l'URL et la clé *anon*, publique par conception : sa sécurité repose sur la RLS.
