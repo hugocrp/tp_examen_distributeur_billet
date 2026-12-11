@@ -1,0 +1,15 @@
+{
+  "name": "billetterie-scripts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:rls": "node --env-file=../.env test-rls.mjs",
+    "test:load": "node --env-file=../.env load-test.mjs",
+    "reseller": "node --env-file=../.env reseller-sim.mjs",
+    "seed:demo": "node --env-file=../.env seed-demo.mjs",
+    "test:tickets": "node --env-file=../.env test-tickets.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
+  }
+}

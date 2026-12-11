@@ -1,0 +1,21 @@
+version: 1.0
+provider:
+  name: openfaas
+  gateway: http://127.0.0.1:8080
+
+functions:
+  generate-ticket:
+    lang: node22
+    handler: ./generate-ticket
+    image: ${REGISTRY_USER:-hcrepin}/billetterie-generate-ticket:0.1.1   # image publique (exigence OpenFaaS CE), sans aucun secret
+    environment:
+      # Supabase local vu depuis un pod k3d (pas un secret)
+      SUPABASE_URL: http://host.k3d.internal:54321
+      write_timeout: 30s
+      read_timeout: 30s
+      exec_timeout: 30s
+    secrets:
+      - ticket-secrets          # créé par scripts/setup.sh (kubectl), jamais versionné
+    labels:
+      com.openfaas.scale.min: "1"
+      com.openfaas.scale.max: "5"

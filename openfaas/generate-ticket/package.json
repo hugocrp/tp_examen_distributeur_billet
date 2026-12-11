@@ -1,0 +1,14 @@
+{
+  "name": "generate-ticket",
+  "version": "1.0.0",
+  "description": "Génère le QR code d'un billet (déclenché par webhook Supabase)",
+  "main": "handler.js",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "qrcode": "^1.5.4"
+  }
+}

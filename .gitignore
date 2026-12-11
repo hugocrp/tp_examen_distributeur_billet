@@ -1,0 +1,19 @@
+# Secrets : jamais dans le dépôt
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.local
+supabase/functions/.env
+
+# Dépendances / builds
+node_modules/
+dist/
+openfaas/build/
+openfaas/template/
+
+# Supabase CLI
+supabase/.branches
+supabase/.temp
+
+.DS_Store
